@@ -24,7 +24,7 @@ class LRU(BaseCache):
         if self.head:
             # 1 случай в списке были узлф
             self.head.prev = node
-        else:
+        else:   
             # 2 случай список был пустой
             self.tail = node
         self.head = node
@@ -42,7 +42,7 @@ class LRU(BaseCache):
         else:
             node.next.prev = node.prev
 
-        # 3. Изолируем узел 
+        # 3. Изолируем 
         node.prev = None
         node.next = None
     def move_to_front(self, node: _Node) -> None:
