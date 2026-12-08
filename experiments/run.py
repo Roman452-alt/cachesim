@@ -6,17 +6,17 @@ from pathlib import Path
 
  
 from cachesim.arc import ARCCache
-from cachesim.clock import ClockCache
-from cachesim.lfu import LFUCache
-from cachesim.lru import LRUCache
-from cachesim.opt import OPTCache
+from cachesim.clock import Clock
+from cachesim.lfu import LFU
+from cachesim.lru import LRU
+from cachesim.opt import OPT
 
 POLICIES = {
-    "lru": LRUCache,
-    "clock": ClockCache,
-    "lfu": LFUCache,
+    "lru": LRU,
+    "clock": Clock,
+    "lfu": LFU,
     "arc": ARCCache,
-    "opt": OPTCache,
+    "opt": OPT,
 }
 
 

@@ -1,18 +1,19 @@
 import argparse
 import sys
-from .lfu import LFU
-from .opt import OPT
 from collections.abc import Sequence
 
-from cachesim.clock import Clock
-
+from .arc import ARCCache
+from .clock import Clock
+from .lfu import LFU
 from .lru import LRU
+from .opt import OPT
 from .simulator import run_simulation
 
 ALGORITHMS = {
     "lru": LRU,
     "clock": Clock,
     "lfu": LFU,
+    "arc": ARCCache,
     "opt": OPT,
 }
 
@@ -55,11 +56,10 @@ def main() -> None:
         sys.exit(1)
 
     algo_cls = ALGORITHMS[args.algo]
-    cache = algo_cls(capacity=args.capacity)
     if args.algo == "opt":
-       cache = OPT(capacity=args.capacity, future_trace=args.pages)
+        cache = OPT(capacity=args.capacity, future_trace=args.pages)
     else:
-       cache = algo_cls(capacity=args.capacity)
+        cache = algo_cls(capacity=args.capacity)
 
     result = run_simulation(cache, args.pages)
 
